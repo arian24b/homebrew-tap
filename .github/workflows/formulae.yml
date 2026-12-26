@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   install:
-    runs-on: macos-latest
+    runs-on: macos-26
     strategy:
       fail-fast: false
       matrix:
@@ -25,7 +25,8 @@ jobs:
         run: |
           taps="$(brew --repository)/Library/Taps/arian24b"
           mkdir -p "$taps"
-          ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
+          cp -R "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
+          if brew command trust > /dev/null 2>&1; then brew trust arian24b/tap; fi
           for name in $FORMULAE; do
             brew install "arian24b/tap/$name"
             brew test "arian24b/tap/$name"
