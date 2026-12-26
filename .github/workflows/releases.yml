@@ -1,0 +1,102 @@
+name: Update tap releases
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['scripts/*.py', '.github/workflows/releases.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tap-releases-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.candidate.outputs.commit }}
+      packages: ${{ steps.candidate.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -B scripts/test_update.py
+      - name: Check published releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/update.py > "$RUNNER_TEMP/updates"
+          cat "$RUNNER_TEMP/updates" >> "$GITHUB_STEP_SUMMARY"
+          git diff --check
+      - name: Stage a release branch
+        id: candidate
+        if: github.ref == 'refs/heads/main'
+        run: |
+          if git diff --quiet -- Formula Casks; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -u -- Formula Casks
+          git commit -m "chore: update $(paste -sd, "$RUNNER_TEMP/updates")"
+          git push origin "HEAD:refs/heads/tap-release-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "packages=$(cut -d' ' -f1 "$RUNNER_TEMP/updates" | paste -sd' ' -)" >> "$GITHUB_OUTPUT"
+
+  install:
+    needs: scan
+    if: needs.scan.outputs.commit != ''
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.scan.outputs.commit }}
+          persist-credentials: false
+      - name: Test every changed package
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+          PACKAGES: ${{ needs.scan.outputs.packages }}
+        run: |
+          read -ra packages <<< "$PACKAGES"
+          bash scripts/install.sh "${packages[@]}"
+
+  merge:
+    needs: [scan, install]
+    if: always() && needs.scan.outputs.commit != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      statuses: write
+      checks: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      COMMIT: ${{ needs.scan.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.scan.outputs.commit }}
+          fetch-depth: 2
+      - name: Record installation result
+        env:
+          RESULT: ${{ needs.install.result }}
+        run: |
+          state=failure
+          if [[ "$RESULT" == success ]]; then state=success; fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$COMMIT" \
+            -f state="$state" -f context="Homebrew installation" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          test "$state" = success
+      - name: Fast-forward main only after all checks pass
+        if: success() && needs.install.result == 'success'
+        run: |
+          test "$(git rev-parse HEAD^)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/commits/$COMMIT/status" --jq .state | grep -qx success
+          gh api --paginate "repos/$GITHUB_REPOSITORY/commits/$COMMIT/check-runs" \
+            --jq '.check_runs[] | .conclusion // "pending"' > "$RUNNER_TEMP/checks"
+          if grep -vx success "$RUNNER_TEMP/checks"; then exit 1; fi
+          git push origin "$COMMIT:refs/heads/main"
+      - name: Remove temporary branch
+        if: always()
+        run: git push origin --delete "tap-release-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"

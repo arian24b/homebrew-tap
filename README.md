@@ -39,3 +39,11 @@ dotgo config
 ```sh
 brew install --cask arian24b/tap/cornerblack
 ```
+
+## Automatic updates
+
+[Update tap releases](https://github.com/arian24b/homebrew-tap/actions/workflows/releases.yml) checks GitHub Releases every 30 minutes. Use **Run workflow** on `main` to check immediately. GitHub may delay scheduled runs.
+
+The scanner follows the latest stable `vX.Y.Z` or `X.Y.Z` release of each formula's matching arian24b repository. It pins the tag's commit, computes the archive SHA-256, and resets the Homebrew revision. CornerBlack uses its published `CornerBlack-arm64.zip` asset and a `vX.Y.Z` tag. Drafts, prereleases, unchanged versions, and older releases are ignored.
+
+Each batch gets a temporary branch. A read-only macOS job installs and tests the changed packages from that exact commit, including signature verification and the app self-test for CornerBlack. The workflow fast-forwards `main` only if installation succeeds, all reported commit checks pass, and the base commit is unchanged. Failures leave the tap unchanged and the next scan retries. No personal token is required.
