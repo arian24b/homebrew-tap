@@ -1,9 +1,9 @@
 class Dokploytools < Formula
   desc "Manage multiple Dokploy panels from the terminal"
   homepage "https://github.com/arian24b/dokploytools"
-  url "https://github.com/arian24b/dokploytools/archive/8bc4366700e86587a7fb098f4c88f8d7832c8de9.tar.gz"
-  version "1.1.0"
-  sha256 "182cdd0ac1794c9dad7da160201d1dae56eca455f2a44587565cf76d1967dcb4"
+  url "https://github.com/arian24b/dokploytools/archive/05f2bbbe9bcbee09992f36b8ad01372a78a01eba.tar.gz"
+  version "1.2.0"
+  sha256 "91dfae628828542d759161a6674c4745a26040e59e9d172c91f40e72afc4905f"
 
   depends_on "go" => :build
 

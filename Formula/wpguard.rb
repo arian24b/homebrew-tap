@@ -1,9 +1,9 @@
 class Wpguard < Formula
   desc "Scan, back up and monitor WordPress sites"
   homepage "https://github.com/arian24b/wpguard"
-  url "https://github.com/arian24b/wpguard/archive/8fe910fafce7701641d77014f3d4301d23723362.tar.gz"
+  url "https://github.com/arian24b/wpguard/archive/32f1b90fb47928f01f381280055df29df04d47c1.tar.gz"
   version "0.4.0"
-  sha256 "f3064f1f53c32a900892a3e458df299fa0ec1d26b9737c4b85fd19c34b0e146e"
+  sha256 "45acbf19fad1db9a01f875a5868ca6cea4c6f11745111b0096b7d343eb4d5d6a"
 
   depends_on "python@3.14"
   depends_on "uv" => :build

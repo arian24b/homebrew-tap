@@ -1,9 +1,10 @@
 class Dotgo < Formula
   desc "Compare and sync dotfiles across machines with Git"
   homepage "https://github.com/arian24b/dotgo"
-  url "https://github.com/arian24b/dotgo/archive/7befc4ff578ce5086d3350ceafac4483235c45c6.tar.gz"
+  url "https://github.com/arian24b/dotgo/archive/29c110f00945514b0ef5d47c039e9abe102eb7cc.tar.gz"
   version "1.0.0"
-  sha256 "1c92178f019c5d5f0a08a85fa988bdeb1a0826e6a8968b8bcba0fb5e40b33053"
+  sha256 "6bc1844849cd97a1d16d21f13e38ce95aea45b000d047e32f221e736c65586dc"
+  revision 1
 
   depends_on "go" => :build
 

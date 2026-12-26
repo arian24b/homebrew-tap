@@ -1,9 +1,9 @@
 class Pem < Formula
   desc "Schedule Python projects and inspect run logs"
   homepage "https://github.com/arian24b/pem"
-  url "https://github.com/arian24b/pem/archive/393c33bad32299283795dca0522402b75e4c656d.tar.gz"
-  version "1.6.1"
-  sha256 "abbe7dd072de48440f9acf348cb441b6b6dd35bd211e18baa83ee786527cb949"
+  url "https://github.com/arian24b/pem/archive/3581618eb624b0fd9dbe07e0950bce4efdb09668.tar.gz"
+  version "1.7.0"
+  sha256 "6bfecc41e4161e5ddddfdf47ec4672b3c2ab4b3cb6c49332afb4abebeef15fcc"
 
   depends_on "python@3.14"
   depends_on "uv"

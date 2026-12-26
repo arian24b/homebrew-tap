@@ -1,9 +1,9 @@
 class Pulsecheck < Formula
   desc "Monitor endpoints, TCP ports and certificate expiry"
   homepage "https://github.com/arian24b/pulsecheck"
-  url "https://github.com/arian24b/pulsecheck/archive/56584064f27daaea232adaf8a1f26879d052283c.tar.gz"
+  url "https://github.com/arian24b/pulsecheck/archive/3a706132c22f097905fc0cb32ef8571c1e66f91c.tar.gz"
   version "0.2.1"
-  sha256 "04b5c24b46c38fd4dddd179de45627c95ff19d5c84f287ba027c0777ef4ed305"
+  sha256 "d575fc3bafb03ae8dcd8ba92ac73176afaf08448b171a107d6710144037ceeb4"
 
   depends_on "python@3.14"
   depends_on "uv" => :build

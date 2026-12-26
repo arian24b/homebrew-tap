@@ -1,9 +1,10 @@
 class Hwstat < Formula
   desc "Inspect system metrics and manage battery settings on Linux"
   homepage "https://github.com/arian24b/hwstat"
-  url "https://github.com/arian24b/hwstat/archive/33af4780a85d21c36b92941a422e1593b88710ed.tar.gz"
+  url "https://github.com/arian24b/hwstat/archive/fe86622ca58e335de5c57652eea36c36869a8079.tar.gz"
   version "1.0.0"
-  sha256 "0e10c833489c73addfa1b5ff57c69d51db0e4c81c1bfa4309ac8b0ecfaf7d323"
+  sha256 "1780afce78f5db1d09a05a9da0a930b1bcf1b6a9fa189b0d77a40ae0c04d0f17"
+  revision 1
 
   depends_on "rust" => :build
 

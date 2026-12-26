@@ -1,9 +1,9 @@
 class Cfui < Formula
   desc "Locate or install the cfui skill for Python CLI development"
   homepage "https://github.com/arian24b/cfui"
-  url "https://github.com/arian24b/cfui/archive/db25581fd0eda709d3a9dbb0cb2991a8abc17681.tar.gz"
+  url "https://github.com/arian24b/cfui/archive/aa45d9d482c74e4edd1678c3fd3d02c0838a8c36.tar.gz"
   version "1.1.0"
-  sha256 "e0f7213189c35ce1a2c43f2e88629eacb0ec5b097fdebbfafe22187f50b45e47"
+  sha256 "23d742b6acd6ffea70696d855a3426d722e410e9de402e62f4c8b1df7400c43d"
 
   depends_on "python@3.14"
   depends_on "uv" => :build
