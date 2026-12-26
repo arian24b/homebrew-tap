@@ -1,10 +1,10 @@
 class Aitc < Formula
   desc "Count tokens and estimate model input costs"
   homepage "https://github.com/arian24b/aitc"
-  url "https://github.com/arian24b/aitc/archive/7be2248afb89758339c06a6e55e1b9e50b22f871.tar.gz"
+  url "https://github.com/arian24b/aitc/archive/1f799ff7cf84654865fc90c1890f4d503d9a3890.tar.gz"
   version "1.1.0"
-  sha256 "fdcd3b8f881f66bcc08f9a2ac5caefa89decb64590734ca8376bae43fe1b0ed7"
-  revision 1
+  sha256 "89c3f5b8e8960e1cfcd94435d9cbb7d01014601cf9397e806f4d4a561e341f8f"
+  revision 2
 
   depends_on "python@3.14"
   depends_on "rust" => :build if OS.mac?

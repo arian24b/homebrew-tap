@@ -1,9 +1,9 @@
 class Linkcovery < Formula
   desc "Organize and search bookmarks from a terminal or browser"
   homepage "https://github.com/arian24b/linkcovery"
-  url "https://github.com/arian24b/linkcovery/archive/0b0c4ba269adfd62aef1be2544a0d2ce243d5fdf.tar.gz"
-  version "1.9.0"
-  sha256 "16d17cdffbf87ffecd037febd08d28cfe89602f25df38e328d36a4084d2bd2cf"
+  url "https://github.com/arian24b/linkcovery/archive/904b945c2a98cfbbe1eb4ae4dc30e8c3fb541a61.tar.gz"
+  version "1.9.1"
+  sha256 "b463f55b8f16ac5645294c3c41f42001143ecef0f83307c71b1ba465dfb51870"
 
   depends_on "python@3.14"
   depends_on "uv" => :build
