@@ -1,18 +1,17 @@
 name: Test CornerBlack
 on:
   push:
-    paths: ['Casks/cornerblack.rb', '.github/workflows/test.yml']
+    paths: ['Casks/cornerblack.rb', 'scripts/install.sh', '.github/workflows/test.yml']
 permissions:
   contents: read
 jobs:
   install:
     runs-on: macos-26
     steps:
-      - name: Install from public tap and test installed executable
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install and verify the checked-out cask
         env:
           HOMEBREW_NO_AUTO_UPDATE: '1'
-        run: |
-          brew tap arian24b/tap
-          brew install --cask arian24b/tap/cornerblack
-          codesign --verify --deep --strict /Applications/CornerBlack.app
-          /Applications/CornerBlack.app/Contents/MacOS/CornerBlack --test
+        run: bash scripts/install.sh cornerblack

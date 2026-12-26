@@ -1,33 +1,19 @@
 name: Test formulae
 on:
   push:
-    paths: ['Formula/**', '.github/workflows/formulae.yml']
+    paths: ['Formula/**', 'scripts/install.sh', '.github/workflows/formulae.yml']
 permissions:
   contents: read
 jobs:
   install:
-    runs-on: macos-26
-    strategy:
-      fail-fast: false
-      matrix:
-        group:
-          - aitc cfui linkcovery ollamatools pem pulsecheck wpguard
-          - dokploytools dotgo
-          - hwstat mirrorknife sshin
+    runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Install and test the checked-out tap
         env:
           HOMEBREW_NO_AUTO_UPDATE: '1'
-          FORMULAE: ${{ matrix.group }}
         run: |
-          taps="$(brew --repository)/Library/Taps/arian24b"
-          mkdir -p "$taps"
-          cp -R "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
-          if brew command trust > /dev/null 2>&1; then brew trust arian24b/tap; fi
-          for name in $FORMULAE; do
-            brew install "arian24b/tap/$name"
-            brew test "arian24b/tap/$name"
-          done
+          bash scripts/install.sh aitc cfui dokploytools dotgo hwstat linkcovery \
+            mirrorknife ollamatools pem pulsecheck sshin wpguard
