@@ -6,14 +6,7 @@ permissions:
   contents: read
 jobs:
   install:
-    runs-on: macos-26
-    strategy:
-      fail-fast: false
-      matrix:
-        group:
-          - aitc cfui linkcovery ollamatools pem pulsecheck wpguard
-          - dokploytools dotgo
-          - hwstat mirrorknife sshin
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v7
         with:
@@ -21,5 +14,6 @@ jobs:
       - name: Install and test the checked-out tap
         env:
           HOMEBREW_NO_AUTO_UPDATE: '1'
-          FORMULAE: ${{ matrix.group }}
-        run: bash scripts/install.sh $FORMULAE
+        run: |
+          bash scripts/install.sh aitc cfui dokploytools dotgo hwstat linkcovery \
+            mirrorknife ollamatools pem pulsecheck sshin wpguard
